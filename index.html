@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Data Tahfidz Al-Qur'an — SMP Islam Nurussalam Al-Khoir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Font Islami Elegan: El Messiri (Judul), Amiri (Kaligrafi), Plus Jakarta Sans (UI) -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=El+Messiri:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HALAMAN LOGIN ELEGAN (SIMETRIS, TANPA FOTO SISWA)             -->
+  <!-- ===================================================================== -->
+  <section id="view-login" class="login-page islamic-bg-wrapper">
+    <header class="login-topbar">
+      <div class="container login-topbar-inner">
+        <div class="year-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          PROGRAM TAHFIDZUL QUR'AN • TP 2026/2027
+        </div>
+        <div class="mode-pill" id="connection-status-badge">Mode Demo (Lokal)</div>
+      </div>
+    </header>
+
+    <main class="container login-center-stage">
+      <!-- Medali Logo Resmi Sekolah -->
+      <div class="hero-logo-medallion school-logo-slot">
+        <img src="logo-sekolah.png" alt="Logo SMP Islam Nurussalam Al-Khoir" />
+      </div>
+
+      <!-- Kaligrafi Bismillah & Judul Besar -->
+      <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <h1 class="brand-hero-title">APLIKASI DATA TAHFIDZ</h1>
+      <p class="brand-school-name">SMP ISLAM NURUSSALAM AL-KHOIR • SUKOHARJO</p>
+      <div class="hero-ornament-divider">✦ ۞ ✦</div>
+
+      <!-- Kartu Login Terpusat dengan Bingkai Emas -->
+      <div class="login-card-shell">
+        <div class="login-card">
+          <div class="tab-switcher">
+            <button type="button" id="tab-login-guru" class="tab-btn active" onclick="switchLoginTab('guru')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Guru / Admin
+            </button>
+            <button type="button" id="tab-login-ortu" class="tab-btn" onclick="switchLoginTab('ortu')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Portal Orang Tua
+            </button>
+          </div>
+
+          <!-- Form Login Guru / Admin -->
+          <form id="form-login-guru" onsubmit="handleLoginGuru(event)">
+            <h2 class="login-card-heading">Assalamu'alaikum, Ustadz/Ustadzah</h2>
+            <p class="login-card-desc">Silakan masuk untuk mencatat setoran hafalan santri dan mengirim laporan WhatsApp.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="guru-username">Username</label>
+              <input type="text" id="guru-username" class="form-control" placeholder="Masukkan username (misal: admin / ahmad)" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="guru-password">Password</label>
+              <input type="password" id="guru-password" class="form-control" placeholder="Masukkan password" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btn-submit-guru">
+              Masuk Dashboard Tahfidz
+            </button>
+
+            <div class="demo-hint">
+              <strong>Akses Cepat Uji Coba:</strong><br/>
+              Admin: <code>admin</code> / <code>123456</code> &nbsp;|&nbsp;
+              Guru: <code>ahmad</code> / <code>123456</code>
+              <button type="button" onclick="fillDemoGuru()" style="margin-left:6px; border:none; background:none; color:var(--emerald-700); font-weight:800; cursor:pointer; text-decoration:underline;">Isi Otomatis</button>
+            </div>
+          </form>
+
+          <!-- Form Login Portal Orang Tua -->
+          <form id="form-login-ortu" class="hidden" onsubmit="handleLoginOrtu(event)">
+            <h2 class="login-card-heading">Portal Pantau Wali Murid</h2>
+            <p class="login-card-desc">Pantau perkembangan hafalan Al-Qur'an ananda secara langsung dari rumah.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="ortu-id-siswa">ID Siswa / NISN</label>
+              <input type="text" id="ortu-id-siswa" class="form-control" placeholder="Contoh: SIS001" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ortu-kode-akses">Kode Akses (PIN)</label>
+              <input type="password" id="ortu-kode-akses" class="form-control" placeholder="Contoh: 12301" required />
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-block">
+              Lihat Progres Hafalan Ananda
+            </button>
+
+            <div class="demo-hint">
+              <strong>Contoh Wali Murid:</strong> ID <code>SIS001</code> &nbsp;|&nbsp; Kode Akses <code>12301</code>
+              <button type="button" onclick="fillDemoOrtu()" style="margin-left:6px; border:none; background:none; color:var(--emerald-700); font-weight:800; cursor:pointer; text-decoration:underline;">Isi Otomatis</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Ringkasan Fitur Elegan -->
+      <div class="feature-strip">
+        <span class="feature-chip">۞ Ziyadah &amp; Muraja'ah</span>
+        <span class="feature-chip">💬 Laporan WhatsApp 1-Klik</span>
+        <span class="feature-chip">📖 Lengkap 30 Juz &amp; 114 Surat</span>
+        <span class="feature-chip">🖨️ Cetak Kartu Kendali</span>
+      </div>
+
+      <p class="hero-quote">
+        "Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya." (HR. Bukhari)
+      </p>
+    </main>
+
+    <footer class="login-footer">
+      &copy; 2026 SMP Islam Nurussalam Al-Khoir Sukoharjo • Aplikasi Data Tahfidz Al-Qur'an
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: DASHBOARD GURU & ADMIN                                        -->
+  <!-- ===================================================================== -->
+  <section id="view-dashboard" class="dashboard-bg hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <div class="topbar-logo school-logo-slot">
+            <img src="logo-sekolah.png" alt="Logo Sekolah" />
+          </div>
+          <div>
+            <div class="topbar-title">APLIKASI DATA TAHFIDZ — NURUSSALAM AL-KHOIR</div>
+            <div style="font-size:0.76rem; color:#d1fae5;" id="topbar-halaqah-info">Panel Pembimbing Tahfidz</div>
+          </div>
+        </div>
+        <div class="topbar-user">
+          <div class="user-chip">
+            <div style="font-weight:800;" id="active-user-name">-</div>
+            <div style="font-size:0.72rem; color:var(--gold-200);" id="active-user-role">-</div>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:8px 14px; font-size:0.8rem;" onclick="refreshAllData()">Muat Ulang</button>
+          <button type="button" class="btn btn-danger" style="padding:8px 14px; font-size:0.8rem;" onclick="handleLogout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Santri</div>
+            <div class="stat-value" id="stat-total-siswa">0</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Sudah Setor Hari Ini</div>
+            <div class="stat-value" id="stat-setor-hari-ini">0</div>
+          </div>
+          <div class="stat-icon" style="background:#dcfce7; color:#15803d;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Belum Setor Hari Ini</div>
+            <div class="stat-value" id="stat-belum-setor" style="color:var(--rose-600);">0</div>
+          </div>
+          <div class="stat-icon" style="background:#ffe4e6; color:#be123c;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Ayat Lulus</div>
+            <div class="stat-value" id="stat-total-ayat">0</div>
+          </div>
+          <div class="stat-icon" style="background:#fef3c7; color:#b45309;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button type="button" class="nav-pill active" id="pill-input" onclick="switchDashboardTab('input')">۞ Input Setoran Harian</button>
+        <button type="button" class="nav-pill" id="pill-riwayat" onclick="switchDashboardTab('riwayat')">📋 Riwayat &amp; Kirim WA</button>
+        <button type="button" class="nav-pill" id="pill-progres" onclick="switchDashboardTab('progres')">📊 Progres Santri &amp; Rapor</button>
+        <button type="button" class="nav-pill" id="pill-belum" onclick="switchDashboardTab('belum')">⏰ Belum Setor Hari Ini</button>
+        <button type="button" class="nav-pill" id="pill-pengaturan" onclick="switchDashboardTab('pengaturan')">⚙️ Pengaturan &amp; Logo</button>
+      </div>
+
+      <div id="panel-input" class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--emerald-700)" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Formulir Setoran Hafalan Al-Qur'an
+          </h2>
+          <span class="badge badge-lulus" id="today-date-label">Hari Ini</span>
+        </div>
+
+        <form id="form-setoran" onsubmit="handleSimpanSetoran(event)">
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="input-siswa">Pilih Nama Santri</label>
+              <select id="input-siswa" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-status-setor">Status Kehadiran / Setor</label>
+              <select id="input-status-setor" class="form-control" required>
+                <option value="Sudah Setor">Sudah Setor</option>
+                <option value="Belum">Belum Setor</option>
+                <option value="Izin/Sakit">Izin / Sakit</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-jenis">Jenis Setoran</label>
+              <select id="input-jenis" class="form-control" required>
+                <option value="Ziyadah">Ziyadah (Hafalan Baru)</option>
+                <option value="Muraja'ah">Muraja'ah (Mengulang)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="input-juz">Nomor Juz (1 – 30)</label>
+              <select id="input-juz" class="form-control" onchange="populateSuratByJuz()" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-surat">Nama Surat</label>
+              <select id="input-surat" class="form-control" onchange="updateAyatBounds(true)" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Rentang Ayat (<span id="max-ayat-info">Ayat 1–40</span>)</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <input type="number" id="input-ayat-awal" class="form-control" min="1" value="1" placeholder="Awal" oninput="updateLiveAyatCount()" required />
+                <input type="number" id="input-ayat-akhir" class="form-control" min="1" value="10" placeholder="Akhir" oninput="updateLiveAyatCount()" required />
+              </div>
+              <div class="ayat-meta-bar">
+                <span id="surah-juz-note">Batas ayat di Juz ini</span>
+                <span class="ayat-count-pill" id="live-ayat-count">10 ayat</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="input-kelancaran">Nilai Kelancaran (0–100)</label>
+              <input type="number" id="input-kelancaran" class="form-control" min="0" max="100" value="90" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-tajwid">Nilai Tajwid (0–100)</label>
+              <input type="number" id="input-tajwid" class="form-control" min="0" max="100" value="88" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-makhraj">Nilai Makhraj (0–100)</label>
+              <input type="number" id="input-makhraj" class="form-control" min="0" max="100" value="88" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="input-kelulusan">Keputusan Kelulusan</label>
+              <select id="input-kelulusan" class="form-control" required>
+                <option value="Lulus">Lulus (Lanjut Hafalan Berikutnya)</option>
+                <option value="Ulang">Ulang (Perlu Muraja'ah Kembali)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-catatan">Catatan Ustadz / Ustadzah</label>
+              <input type="text" id="input-catatan" class="form-control" placeholder="Contoh: Bacaan lancar, perbaiki mad thabi'i di ayat 6" />
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+            <button type="reset" class="btn btn-outline">Reset Form</button>
+            <button type="submit" class="btn btn-primary" id="btn-simpan-setoran">Simpan Data Setoran</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="panel-riwayat" class="card hidden">
+        <div class="card-header">
+          <h2 class="card-title">Riwayat Setoran Harian &amp; Laporan WhatsApp</h2>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="filter-search" class="form-control" placeholder="Cari nama santri / surat..." oninput="renderRiwayatTable()" />
+          <select id="filter-juz" class="form-control" onchange="renderRiwayatTable()">
+            <option value="ALL">Semua Juz (1–30)</option>
+          </select>
+          <select id="filter-jenis" class="form-control" onchange="renderRiwayatTable()">
+            <option value="ALL">Semua Jenis</option>
+            <option value="Ziyadah">Ziyadah</option>
+            <option value="Muraja'ah">Muraja'ah</option>
+          </select>
+          <select id="filter-lulus" class="form-control" onchange="renderRiwayatTable()">
+            <option value="ALL">Semua Status</option>
+            <option value="Lulus">Lulus</option>
+            <option value="Ulang">Ulang</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th><th>Nama Santri</th><th>Jenis</th><th>Hafalan (Juz / Surat / Ayat)</th>
+                <th>Nilai (K / T / M)</th><th>Status</th><th>Catatan</th><th>Laporan WA</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-riwayat"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-progres" class="card hidden">
+        <div class="card-header">
+          <h2 class="card-title">Rekap Progres Target Hafalan &amp; Cetak Kartu Kendali</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Nama Santri</th><th>Halaqah</th><th>Target</th><th>Total Ayat Lulus</th>
+                <th>Capaian Terakhir</th><th>Progres Target</th><th>Rata-Rata</th><th>Rapor</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-progres"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-belum" class="card hidden">
+        <div class="card-header">
+          <h2 class="card-title">Daftar Santri Belum Setor Hari Ini</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID Siswa</th><th>Nama Santri</th><th>Kelas / Halaqah</th><th>Target Juz</th><th>Aksi Cepat</th></tr>
+            </thead>
+            <tbody id="tbody-belum-setor"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-pengaturan" class="card hidden">
+        <div class="card-header">
+          <h2 class="card-title">Pengaturan Aplikasi, Logo Sekolah &amp; Tambah Santri</h2>
+          <a id="link-open-sheet" href="#" target="_blank" class="btn btn-gold" style="font-size:0.8rem;">Buka Google Sheets Database</a>
+        </div>
+
+        <div class="form-grid-2">
+          <div style="border:1px solid var(--slate-200); border-radius:16px; padding:18px;">
+            <h3 style="font-size:1.1rem; margin-bottom:12px;">Logo Sekolah &amp; URL Apps Script</h3>
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+              <div class="school-logo-box school-logo-slot" style="width:74px; height:74px; background:#f8fafc;">
+                <img src="logo-sekolah.png" alt="Logo Sekolah" />
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">Logo Resmi SMP Islam Nurussalam Al-Khoir</div>
+                <label class="btn btn-primary" style="padding:7px 12px; font-size:0.76rem; cursor:pointer;">
+                  Ganti Logo (PNG/JPG)
+                  <input type="file" accept="image/*" onchange="handleUploadLogo(event)" class="hidden" />
+                </label>
+                <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.76rem;" onclick="resetDefaultLogo()">Reset Default</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="setting-gas-url">URL Web App Google Apps Script</label>
+              <input type="url" id="setting-gas-url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <button type="button" class="btn btn-primary" onclick="saveGasUrlSetting()">Simpan URL Koneksi</button>
+          </div>
+
+          <div style="border:1px solid var(--slate-200); border-radius:16px; padding:18px;">
+            <h3 style="font-size:1.1rem; margin-bottom:12px;">Tambah Santri Baru</h3>
+            <form id="form-tambah-siswa" onsubmit="handleTambahSiswa(event)">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">ID Siswa / NISN</label>
+                  <input type="text" id="new-id-siswa" class="form-control" placeholder="SIS006" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Kelas / Halaqah</label>
+                  <input type="text" id="new-kelas" class="form-control" placeholder="Halaqah Umar" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap Santri</label>
+                <input type="text" id="new-nama-siswa" class="form-control" placeholder="Nama lengkap..." required />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">No. WA Orang Tua (628...)</label>
+                  <input type="text" id="new-wa-ortu" class="form-control" placeholder="6281234567890" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Target Juz &amp; PIN Ortu</label>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                    <select id="new-target-juz" class="form-control" required></select>
+                    <input type="text" id="new-kode-akses" class="form-control" placeholder="PIN" value="12345" required />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">+ Simpan Santri Baru</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: PORTAL PANTAU ORANG TUA (READ-ONLY)                           -->
+  <!-- ===================================================================== -->
+  <section id="view-ortu" class="dashboard-bg hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <div class="topbar-logo school-logo-slot">
+            <img src="logo-sekolah.png" alt="Logo Sekolah" />
+          </div>
+          <div>
+            <div class="topbar-title">PORTAL WALI MURID — DATA TAHFIDZ AL-QUR'AN</div>
+            <div style="font-size:0.76rem; color:#d1fae5;">SMP Islam Nurussalam Al-Khoir Sukoharjo</div>
+          </div>
+        </div>
+        <div class="topbar-user">
+          <button type="button" class="btn btn-gold" style="padding:8px 14px; font-size:0.8rem;" onclick="openCurrentOrtuRapor()">Cetak Kartu Kendali</button>
+          <button type="button" class="btn btn-danger" style="padding:8px 14px; font-size:0.8rem;" onclick="handleLogout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <div class="card" id="ortu-summary-card"></div>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Riwayat Setoran Hafalan Ananda</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Jenis</th><th>Juz &amp; Surat</th><th>Ayat</th><th>Nilai (K/T/M)</th><th>Kelulusan</th><th>Catatan Guru</th></tr>
+            </thead>
+            <tbody id="tbody-ortu-riwayat"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL CETAK KARTU KENDALI / RAPOR TAHFIDZ                             -->
+  <!-- ===================================================================== -->
+  <div id="modal-rapor" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="no-print" style="background:var(--emerald-900); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center;">
+        <strong class="font-islamic" style="font-size:1.1rem;">Pratinjau Kartu Kendali / Rapor Tahfidz</strong>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-gold" style="padding:7px 14px; font-size:0.8rem;" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button type="button" class="btn btn-outline" style="padding:7px 14px; font-size:0.8rem;" onclick="closeRaporModal()">Tutup</button>
+        </div>
+      </div>
+      <div id="printable-rapor-area" style="padding:26px;"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
