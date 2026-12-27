@@ -7,7 +7,7 @@ const APP_CONFIG = {
   // Tempel URL Web App hasil Deploy Google Apps Script di sini:
   // Contoh: "https://script.google.com/macros/s/AKfycbxxxx.../exec"
   // Jika dibiarkan kosong (""), aplikasi otomatis berjalan dalam Mode Demo (LocalStorage)
-  GAS_WEBAPP_URL: "",
+  GAS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbx5zsroSGhE_HjXnZimX45urOSNvEJ4FYHoLceyntsM/dev",
 
   // Informasi Identitas Sekolah
   APP_TITLE: "APLIKASI DATA TAHFIDZ",
